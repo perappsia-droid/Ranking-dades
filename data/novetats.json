@@ -1,0 +1,1073 @@
+{
+  "semana": "2026-12-28 a 2027-01-03",
+  "series": [],
+  "cine": [],
+  "streaming_status": "ok",
+  "tmdb_coverage": {
+    "HBO Max": {
+      "tv": true,
+      "movie": true
+    },
+    "Apple TV+": {
+      "tv": true,
+      "movie": true
+    },
+    "SkyShowtime": {
+      "tv": true,
+      "movie": true
+    }
+  },
+  "historico": [
+    {
+      "semana": "2026-12-21 a 2026-12-27",
+      "series": [
+        {
+          "titulo": "Harry Potter T1",
+          "plataforma": "HBO Max",
+          "media": 7.9,
+          "tmdb_id": 224377,
+          "temporada": 1,
+          "fecha": "2026-12-25",
+          "origen": "tmdb_temporada",
+          "imdb_id": "tt13918446",
+          "alta_catalogo": "2026-12-25",
+          "notas": {
+            "tmdb": 7.901,
+            "imdb": null,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "Honor T1",
+          "plataforma": "SkyShowtime",
+          "media": 5.8,
+          "tmdb_id": 230718,
+          "alta_catalogo": "2026-12-21",
+          "origen": "streaming_availability",
+          "fecha": "2023-07-30",
+          "imdb_id": "tt21374322",
+          "temporada": 1,
+          "notas": {
+            "tmdb": 5.8,
+            "imdb": null,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "Montecristo T1",
+          "plataforma": "SkyShowtime",
+          "media": 6.4,
+          "tmdb_id": 223035,
+          "alta_catalogo": "2026-12-21",
+          "origen": "streaming_availability",
+          "fecha": "2023-04-21",
+          "imdb_id": "tt17042618",
+          "temporada": 1,
+          "notas": {
+            "tmdb": 7.3,
+            "imdb": 5.5,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "Frisco King T1",
+          "plataforma": "SkyShowtime",
+          "media": 8.3,
+          "tmdb_id": 296244,
+          "alta_catalogo": "2026-12-21",
+          "origen": "streaming_availability",
+          "fecha": "2026-12-18",
+          "imdb_id": "tt37196475",
+          "temporada": 1,
+          "notas": {
+            "tmdb": 8.258,
+            "imdb": null,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "La Agencia T2",
+          "plataforma": "SkyShowtime",
+          "media": 7.4,
+          "tmdb_id": 219971,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2026-06-21",
+          "imdb_id": "tt26656917",
+          "temporada": 2,
+          "notas": {
+            "tmdb": 7.282,
+            "imdb": 7.5,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "La Agencia T1",
+          "plataforma": "SkyShowtime",
+          "media": 7.4,
+          "tmdb_id": 219971,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2024-12-01",
+          "imdb_id": "tt26656917",
+          "temporada": 1,
+          "notas": {
+            "tmdb": 7.282,
+            "imdb": 7.5,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T9",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2005-03-09",
+          "imdb_id": "tt0121955",
+          "temporada": 9,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T2",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "1998-04-01",
+          "imdb_id": "tt0121955",
+          "temporada": 2,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T14",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2010-03-17",
+          "imdb_id": "tt0121955",
+          "temporada": 14,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T22",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2018-09-26",
+          "imdb_id": "tt0121955",
+          "temporada": 22,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T16",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2012-03-14",
+          "imdb_id": "tt0121955",
+          "temporada": 16,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T21",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2017-09-13",
+          "imdb_id": "tt0121955",
+          "temporada": 21,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T1",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "1997-08-13",
+          "imdb_id": "tt0121955",
+          "temporada": 1,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T4",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2000-04-05",
+          "imdb_id": "tt0121955",
+          "temporada": 4,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T26",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2023-02-08",
+          "imdb_id": "tt0121955",
+          "temporada": 26,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T7",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2003-03-19",
+          "imdb_id": "tt0121955",
+          "temporada": 7,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T20",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2016-09-14",
+          "imdb_id": "tt0121955",
+          "temporada": 20,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T19",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2015-09-16",
+          "imdb_id": "tt0121955",
+          "temporada": 19,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T15",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2011-04-27",
+          "imdb_id": "tt0121955",
+          "temporada": 15,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T18",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2014-09-24",
+          "imdb_id": "tt0121955",
+          "temporada": 18,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T23",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2019-09-25",
+          "imdb_id": "tt0121955",
+          "temporada": 23,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T11",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2007-03-07",
+          "imdb_id": "tt0121955",
+          "temporada": 11,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T25",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2022-02-02",
+          "imdb_id": "tt0121955",
+          "temporada": 25,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T12",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2008-03-12",
+          "imdb_id": "tt0121955",
+          "temporada": 12,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T6",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2002-03-06",
+          "imdb_id": "tt0121955",
+          "temporada": 6,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T3",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "1999-04-07",
+          "imdb_id": "tt0121955",
+          "temporada": 3,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T8",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2004-03-17",
+          "imdb_id": "tt0121955",
+          "temporada": 8,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T24",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2020-09-30",
+          "imdb_id": "tt0121955",
+          "temporada": 24,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T28",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2025-10-15",
+          "imdb_id": "tt0121955",
+          "temporada": 28,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T5",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2001-06-20",
+          "imdb_id": "tt0121955",
+          "temporada": 5,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T13",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2009-03-11",
+          "imdb_id": "tt0121955",
+          "temporada": 13,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T10",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2006-03-22",
+          "imdb_id": "tt0121955",
+          "temporada": 10,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T17",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2013-09-25",
+          "imdb_id": "tt0121955",
+          "temporada": 17,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park T27",
+          "plataforma": "HBO Max",
+          "media": 8.5,
+          "tmdb_id": 2190,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2025-07-23",
+          "imdb_id": "tt0121955",
+          "temporada": 27,
+          "notas": {
+            "tmdb": 8.332,
+            "imdb": 8.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        }
+      ],
+      "cine": [
+        {
+          "titulo": "¡Vamos a tener hijos!",
+          "plataforma": "SkyShowtime",
+          "media": 7.1,
+          "tmdb_id": 1282159,
+          "alta_catalogo": "2026-12-21",
+          "origen": "streaming_availability",
+          "fecha": "2026-10-13",
+          "imdb_id": "tt9174288",
+          "notas": {
+            "tmdb": 7.059,
+            "imdb": null,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "Confinada",
+          "plataforma": "SkyShowtime",
+          "media": 5.1,
+          "tmdb_id": 1742458,
+          "alta_catalogo": "2026-12-21",
+          "origen": "streaming_availability",
+          "fecha": "2026-09-01",
+          "imdb_id": "tt38907741",
+          "notas": {
+            "tmdb": 5.8,
+            "imdb": 4.4,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park: Post Covid",
+          "plataforma": "HBO Max",
+          "media": 7.4,
+          "tmdb_id": 874299,
+          "alta_catalogo": "2026-12-22",
+          "origen": "streaming_availability",
+          "fecha": "2021-11-25",
+          "imdb_id": "tt15005868",
+          "notas": {
+            "tmdb": 7.212,
+            "imdb": 7.5,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park: El fin de la obesidad",
+          "plataforma": "HBO Max",
+          "media": 7.2,
+          "tmdb_id": 1290938,
+          "alta_catalogo": "2026-12-22",
+          "origen": "streaming_availability",
+          "fecha": "2024-05-24",
+          "imdb_id": "tt32375562",
+          "notas": {
+            "tmdb": 7.346,
+            "imdb": 7.1,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park: Las Guerras de Streaming - Parte 2",
+          "plataforma": "HBO Max",
+          "media": 6.9,
+          "tmdb_id": 993729,
+          "alta_catalogo": "2026-12-22",
+          "origen": "streaming_availability",
+          "fecha": "2022-07-13",
+          "imdb_id": "tt21198156",
+          "notas": {
+            "tmdb": 7.024,
+            "imdb": 6.7,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park: Bienvenidos al Complaciverso",
+          "plataforma": "HBO Max",
+          "media": 7.7,
+          "tmdb_id": 1190012,
+          "alta_catalogo": "2026-12-22",
+          "origen": "streaming_availability",
+          "fecha": "2023-10-27",
+          "imdb_id": "tt29474455",
+          "notas": {
+            "tmdb": 7.523,
+            "imdb": 7.8,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park (No apto para menores)",
+          "plataforma": "HBO Max",
+          "media": 7.3,
+          "tmdb_id": 1219926,
+          "alta_catalogo": "2026-12-22",
+          "origen": "streaming_availability",
+          "fecha": "2023-12-20",
+          "imdb_id": "tt30505159",
+          "notas": {
+            "tmdb": 7.425,
+            "imdb": 7.2,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park. Post Covid: El retorno del Covid",
+          "plataforma": "HBO Max",
+          "media": 7.4,
+          "tmdb_id": 874300,
+          "alta_catalogo": "2026-12-22",
+          "origen": "streaming_availability",
+          "fecha": "2021-12-16",
+          "imdb_id": "tt16375288",
+          "notas": {
+            "tmdb": 7.377,
+            "imdb": 7.5,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "South Park: Las Guerras de Streaming",
+          "plataforma": "HBO Max",
+          "media": 7.0,
+          "tmdb_id": 974691,
+          "alta_catalogo": "2026-12-22",
+          "origen": "streaming_availability",
+          "fecha": "2022-06-01",
+          "imdb_id": "tt15783698",
+          "notas": {
+            "tmdb": 7.127,
+            "imdb": 6.8,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "El comensal",
+          "plataforma": "SkyShowtime",
+          "media": 6.5,
+          "tmdb_id": 974498,
+          "alta_catalogo": "2026-12-22",
+          "origen": "streaming_availability",
+          "fecha": "2024-08-08",
+          "imdb_id": "tt13778976",
+          "notas": {
+            "tmdb": 7.8,
+            "imdb": 5.3,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "El desentierro",
+          "plataforma": "SkyShowtime",
+          "media": 5.2,
+          "tmdb_id": 534937,
+          "alta_catalogo": "2026-12-22",
+          "origen": "streaming_availability",
+          "fecha": "2018-11-16",
+          "imdb_id": "tt7358302",
+          "notas": {
+            "tmdb": 5.1,
+            "imdb": 5.2,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "Secuestro",
+          "plataforma": "SkyShowtime",
+          "media": 6.4,
+          "tmdb_id": 403509,
+          "alta_catalogo": "2026-12-22",
+          "origen": "streaming_availability",
+          "fecha": "2016-08-19",
+          "imdb_id": "tt4621630",
+          "notas": {
+            "tmdb": 6.455,
+            "imdb": 6.4,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "Tiny Toons Looniversity: Spring Break",
+          "plataforma": "HBO Max",
+          "media": 7.0,
+          "tmdb_id": 1821397,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2024-04-04",
+          "imdb_id": "tt28130362",
+          "notas": {
+            "tmdb": 7.0,
+            "imdb": null,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        },
+        {
+          "titulo": "Gary Gulman: Born on 3rd Base",
+          "plataforma": "HBO Max",
+          "media": 5.8,
+          "tmdb_id": 1214603,
+          "alta_catalogo": "2026-12-23",
+          "origen": "streaming_availability",
+          "fecha": "2023-12-20",
+          "imdb_id": "tt30218365",
+          "notas": {
+            "tmdb": 4.0,
+            "imdb": 7.5,
+            "rt": null,
+            "mc": null
+          },
+          "ratings_dates": {
+            "tmdb": "2026-12-27",
+            "omdb": "2026-12-27"
+          },
+          "ratings_date": "2026-12-27"
+        }
+      ]
+    }
+  ],
+  "ratings_status": "ok",
+  "generated_at": "2026-12-27T23:05:26.988925+00:00"
+}
