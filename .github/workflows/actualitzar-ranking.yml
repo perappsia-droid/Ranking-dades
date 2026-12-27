@@ -1,0 +1,37 @@
+name: Actualitzar Ranking - Plataformes addicionals
+on:
+  # First test run is manual. Enable scheduled runs only after verification.
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ranking-extra-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Proves
+        run: python -m unittest discover -s scripts
+      - name: Recollir estrenes disponibles
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python scripts/fetch_tmdb.py
+      - name: Incorporacions i valoracions
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          STREAMING_API_KEY: ${{ secrets.STREAMING_API_KEY }}
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: python scripts/build.py
+      - name: Desar només dades públiques
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/novetats.json
+          git diff --staged --quiet || git commit -m "Actualitzar tres plataformes"
+          git push
