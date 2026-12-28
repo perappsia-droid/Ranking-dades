@@ -1,0 +1,24 @@
+name: Arxivar valoracions Ranking
+on:
+  # After the Tuesday 06:00 UTC data sync; also available on demand.
+  schedule:
+    - cron: '0 8 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ranking-extra-update
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Desar valoracions datades a D1
+        env:
+          RANKING_ARCHIVE_SECRET: ${{ secrets.RANKING_ARCHIVE_SECRET }}
+        run: python scripts/archive_ratings.py
