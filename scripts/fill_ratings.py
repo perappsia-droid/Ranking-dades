@@ -13,6 +13,7 @@ OUT = ROOT / "data" / "omdb-fill.json"
 ESTRENES = "https://raw.githubusercontent.com/perappsia-droid/Estrenes/main/data/estrenos.json"
 MAX_ATTEMPTS = 20
 RECHECK_DAYS = 14
+FAILURE_RETRY_DAYS = 3
 KEY_RE = re.compile(r"[1-9][0-9]*:tt[0-9]{7,}")
 
 class StopProvider(Exception):
@@ -46,7 +47,7 @@ def lookup(imdb,key):
         obj=fetch_json("https://www.omdbapi.com/?"+urllib.parse.urlencode({"i":imdb,"apikey":key}))
     except urllib.error.HTTPError as e:
         if e.code in (401,403,429): raise StopProvider("blocked-or-limited") from None
-        raise ValueError("provider-http") from None
+        raise ValueError("provider-redirect" if 300<=e.code<400 else "provider-http-"+str(e.code)) from None
     if not isinstance(obj,dict): raise ValueError("provider-response")
     if obj.get("Response")!="True":
         error=str(obj.get("Error","")).lower()
@@ -54,7 +55,9 @@ def lookup(imdb,key):
             raise StopProvider("blocked-or-limited")
         if "not found" in error: return {}
         raise ValueError("provider-response")
-    if obj.get("imdbID")!=imdb or obj.get("Type")!="movie": raise ValueError("identity")
+    if obj.get("imdbID")!=imdb: raise ValueError("identity-id")
+    if not obj.get("Type"): raise ValueError("identity-type-missing")
+    if obj.get("Type")!="movie": raise ValueError("identity-type")
     ratings={x.get("Source"):x.get("Value") for x in obj.get("Ratings",[]) if isinstance(x,dict)}
     def parse(v,suffix):
         if not isinstance(v,str) or not v.endswith(suffix): return None
@@ -88,28 +91,41 @@ def candidates(feeds):
 
 def update(feeds, previous, key, today, get=lookup):
     rows=dict(previous.get("rows",{}))
-    if not key: return {"version":1,"state":"not-configured","checked":today.isoformat(),"attempted":0,"rated":0,"rows":rows}
+    failed=dict(previous.get("failed",{}))
+    if not key: return {"version":1,"state":"not-configured","checked":today.isoformat(),"attempted":0,"rated":0,"rows":rows,"failed":failed,"errors":{}}
     if previous.get("state")=="blocked-or-limited":
         return previous  # Owner must inspect and explicitly clear the block.
     if previous.get("checked")==today.isoformat(): return previous
     pending=[]
     for k,g in candidates(feeds).items():
         old=rows.get(k,{})
+        failed_on=day(failed.get(k))
+        if failed_on and (today-failed_on).days<FAILURE_RETRY_DAYS: continue
         checked=day(old.get("checked"))
         # Reuse the weekly OMDb lookup; no immediate redundant requests.
         check=max((d for d in (checked,g["checked"]) if d),default=None)
         if check and (today-check).days<RECHECK_DAYS: continue
         pending.append((check or dt.date.min,k))
-    attempted=rated=0; state="ok"
+    attempted=rated=0; state="ok"; errors={}
     for _,k in sorted(pending)[:MAX_ATTEMPTS]:
         attempted+=1
         try:
             values=get(k.split(":")[1],key)
             if not isinstance(values,dict): raise ValueError("invalid")
         except StopProvider:
-            state="blocked-or-limited";break
-        except (ValueError, OSError, TypeError):
+            state="blocked-or-limited";errors["blocked-or-limited"]=1;break
+        except (ValueError, OSError, TypeError) as err:
+            # Whitelist diagnostics: never emit exception text, URLs or response bodies.
+            known=("provider-redirect","provider-response","identity-id","identity-type","identity-type-missing","oversized","invalid")
+            if isinstance(err,json.JSONDecodeError): category="invalid-json"
+            elif isinstance(err,OSError): category="network-error"
+            elif str(err) in known: category=str(err)
+            elif re.fullmatch(r"provider-http-[1-5][0-9]{2}",str(err)): category=str(err)
+            else: category="invalid-response"
+            errors[category]=errors.get(category,0)+1
+            failed[k]=today.isoformat()
             state="partial";continue
+        failed.pop(k,None)
         old=rows.get(k,{})
         notes={**old.get("ratings",{})}
         dates={**old.get("dates",{})}
@@ -119,7 +135,8 @@ def update(feeds, previous, key, today, get=lookup):
                 notes[field]=val;dates[field]=today.isoformat()
         rows[k]={"checked":today.isoformat(),"ratings":notes,"dates":dates}
         rated+=bool(values)
-    return {"version":1,"state":state,"checked":today.isoformat(),"attempted":attempted,"rated":rated,"rows":rows}
+    if state=="ok" and failed: state="partial"
+    return {"version":1,"state":state,"checked":today.isoformat(),"attempted":attempted,"rated":rated,"rows":rows,"failed":failed,"errors":errors}
 
 def main():
     key=os.getenv("OMDB_API_KEY")
@@ -129,7 +146,7 @@ def main():
     result=update(feeds,previous,key,today)
     OUT.parent.mkdir(exist_ok=True)
     tmp=OUT.with_suffix(".tmp");tmp.write_text(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2)+"\n");tmp.replace(OUT)
-    print("OMDb fill:",result["state"],"attempted",result["attempted"],"with score",result["rated"])
+    print("OMDb fill:",result["state"],"attempted",result["attempted"],"with score",result["rated"],"errors",json.dumps(result.get("errors",{}),sort_keys=True))
 if __name__=="__main__":
     try: main()
     except Exception: raise SystemExit("OMDb fill failed; previous file retained") from None
