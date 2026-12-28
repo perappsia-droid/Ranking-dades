@@ -21,3 +21,6 @@ python -m unittest discover -s scripts
 ```
 
 La primera prova es va completar amb les tres API; les notes que no retorna la font queden buides. La cobertura de catàleg no és necessàriament exhaustiva. No és una API de seguiment personal i no modifica altres projectes.
+
+## Cartells (v13)
+El workflow setmanal també actualitza `data/posters.json`, índex públic de rutes de cartells TMDB. Es reutilitzen els cartells coneguts, es dedupliquen les temporades per ID i es consulten fins a 300 identificadors nous per execució. L'acció manual `Actualitzar només cartells Ranking` no consulta Movie of the Night ni OMDb. L'índex llegeix Estrenes però no modifica aquell repositori.
