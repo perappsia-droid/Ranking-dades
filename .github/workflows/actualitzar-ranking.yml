@@ -30,10 +30,16 @@ jobs:
           STREAMING_API_KEY: ${{ secrets.STREAMING_API_KEY }}
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
         run: python scripts/build.py
+      - name: Recuperar cartells públics TMDB
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python scripts/posters.py
       - name: Desar només dades públiques
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/novetats.json
+          if [ -f data/posters.json ]; then git add data/posters.json; fi
           git diff --staged --quiet || git commit -m "Actualitzar tres plataformes"
           git push
