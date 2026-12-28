@@ -41,5 +41,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/novetats.json
           if [ -f data/posters.json ]; then git add data/posters.json; fi
+          if [ -f data/years.json ]; then git add data/years.json; fi
           git diff --staged --quiet || git commit -m "Actualitzar tres plataformes"
           git push
