@@ -1,6 +1,6 @@
 """Public TMDb artwork path cache; no secrets or personal data written."""
 import concurrent.futures, json, os, re, urllib.request, urllib.parse
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 INDEX=Path("data/posters.json")
 YEARS=Path("data/years.json")
@@ -9,6 +9,8 @@ ESTRENES="https://raw.githubusercontent.com/perappsia-droid/Estrenes/main/data/e
 VALID=re.compile(r"^/[A-Za-z0-9_-]+\.(jpg|png|webp)$")
 KEY=re.compile(r"^(tv|movie):[1-9][0-9]{0,10}$")
 LIMIT=300
+QUALITY_VERSION=1
+PROVIDER_REFRESH_DAYS=7
 def targets(feed):
     # Current week then latest history. All seasons of a series share its artwork.
     for w in [feed,*reversed(feed.get("historico",[]))]:
@@ -31,11 +33,46 @@ def metadata(media,d):
             n=season.get("season_number")
             sy=original_year(season.get("air_date"))
             if isinstance(n,int) and n>=0 and sy: seasons[str(n)]=sy
-    return {"year":y,"end":end if y and end and end>=y else None,"seasons":seasons}
+    genres=d.get("genres") if isinstance(d.get("genres"),list) else []
+    ids=sorted({g["id"] for g in genres if isinstance(g,dict) and type(g.get("id")) is int and g["id"]>0})
+    names=list(dict.fromkeys(g["name"] for g in genres if isinstance(g,dict) and isinstance(g.get("name"),str) and 0<len(g["name"])<=80))[:20]
+    meta={"year":y,"end":end if y and end and end>=y else None,"seasons":seasons,
+          "qualityVersion":QUALITY_VERSION,"genreIds":ids,"genreNames":names,
+          "language":d.get("original_language") if isinstance(d.get("original_language"),str) and re.fullmatch(r"[a-z]{2,3}",d["original_language"]) else None,
+          "adult":d.get("adult") if type(d.get("adult")) is bool else None,
+          "tvType":d.get("type") if media=="tv" and isinstance(d.get("type"),str) and len(d["type"])<=60 else None,
+          "metadataChecked":date.today().isoformat()}
+    # A missing response is NOT evidence that a title is unavailable.
+    providers=d.get("watch/providers")
+    results=providers.get("results") if isinstance(providers,dict) else None
+    if isinstance(results,dict):
+        es=results.get("ES",{})
+        if isinstance(es,dict) and isinstance(es.get("flatrate",[]),list):
+            names=sorted({v["provider_name"].strip() for v in es.get("flatrate",[]) if isinstance(v,dict) and isinstance(v.get("provider_name"),str) and 0<len(v["provider_name"].strip())<=100})
+            meta.update(esSubscriptionProviders=names,providersChecked=date.today().isoformat())
+    return meta
+def merge_metadata(old,new):
+    merged={**old,**new}
+    if not new.get("year") and old.get("year"): merged["year"]=old["year"]
+    merged["seasons"]={**old.get("seasons",{}),**new.get("seasons",{})}
+    # Failed or partial provider response must not erase the previous dated check.
+    return merged
+def metadata_due(meta, today=None):
+    today=today or date.today()
+    if meta.get("qualityVersion")!=QUALITY_VERSION: return True
+    try: return date.fromisoformat(meta["providersChecked"])<=today-timedelta(days=PROVIDER_REFRESH_DAYS)
+    except (ValueError,TypeError,KeyError): return True
+def select_needed(all_keys,years,cache,requested,today=None):
+    # Oldest successful metadata attempt first: avoid servicing a fixed prefix forever.
+    today=today or date.today()
+    def due(k):
+        meta=years.get(k,{})
+        return not meta.get("year") or metadata_due(meta,today) or bool(requested.get(k,set())-set(meta.get("seasons",{}))) or k not in cache
+    return sorted((k for k in all_keys if due(k)),key=lambda k:(years.get(k,{}).get("metadataChecked") or "",))[:LIMIT]
 def lookup(k,key):
     media,ident=k.split(":")
     try:
-        q=urllib.parse.urlencode({"api_key":key,"language":"es-ES"})
+        q=urllib.parse.urlencode({"api_key":key,"language":"es-ES","append_to_response":"watch/providers"})
         with urllib.request.urlopen(f"https://api.themoviedb.org/3/{media}/{ident}?{q}",timeout=6) as r:
             d=json.load(r)
             p=d.get("poster_path")
@@ -65,13 +102,11 @@ def main():
                 n=row.get("temporada")
                 if KEY.fullmatch(k) and str(n).isdigit():
                     requested.setdefault(k,set()).add(str(n))
-    def missing_season(k):
-        return bool(requested.get(k,set())-set(years.get(k,{}).get("seasons",{})))
-    needed=([k for k in all_keys if k not in years]+[k for k in all_keys if k in years and (missing_season(k) or k not in cache)])[:LIMIT]
+    needed=select_needed(all_keys,years,cache,requested)
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         for k,path,meta in pool.map(lambda k:lookup(k,key),needed):
             if path: cache[k]=path
-            if meta is not None: years[k]=meta
+            if meta is not None: years[k]=merge_metadata(years.get(k,{}),meta)
     tmp=INDEX.with_suffix(".tmp")
     tmp.write_text(json.dumps(cache,ensure_ascii=False,sort_keys=True)+"\n")
     tmp.replace(INDEX)
