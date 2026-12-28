@@ -41,3 +41,14 @@ class TestFill(unittest.TestCase):
         with self.assertRaises(ValueError): lookup("tt1234567","fake")
         fetch.return_value={"Response":"False","Error":"Request limit reached!"}
         with self.assertRaises(StopProvider): lookup("tt1234567","fake")
+
+    def test_diagnostics_and_retry(self):
+        def bad(i,k): raise ValueError("identity-type-missing")
+        r=update([feed(film(1))],{},"fake",TODAY,bad)
+        self.assertEqual(r["errors"],{"identity-type-missing":1})
+        self.assertEqual(r["failed"],{"1:tt0000001":TODAY.isoformat()})
+        later=update([feed(film(1))],r,"fake",TODAY+dt.timedelta(days=1),bad)
+        self.assertEqual(later["attempted"],0)
+        after=update([feed(film(1))],later,"fake",TODAY+dt.timedelta(days=3),lambda i,k:{"rt":80})
+        self.assertEqual(after["rated"],1)
+        self.assertEqual(after["failed"],{})
