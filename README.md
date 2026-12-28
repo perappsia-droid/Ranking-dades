@@ -12,7 +12,7 @@ El workflow genera `data/novetats.json` i conserva l'històric. Les dates d'alta
 
 ## Configuració
 
-El workflow `Actualitzar Ranking - Plataformes addicionals` està en mode manual per a la primera prova. Configurar els secrets `TMDB_API_KEY`, `STREAMING_API_KEY` i `OMDB_API_KEY` (opcional). No desar claus al repositori. No publicar dades personals.
+El workflow `Actualitzar Ranking - Plataformes addicionals` s'executa cada dimarts a les 06:00 UTC, i també manualment. Configurar els secrets `TMDB_API_KEY`, `STREAMING_API_KEY` i `OMDB_API_KEY` (opcional). No desar claus al repositori. No publicar dades personals.
 
 ## Proves
 
@@ -20,4 +20,4 @@ El workflow `Actualitzar Ranking - Plataformes addicionals` està en mode manual
 python -m unittest discover -s scripts
 ```
 
-La cobertura real i la quota de les API s'han de validar abans d'activar el calendari setmanal. No és una API de seguiment personal i no modifica altres projectes.
+La primera prova es va completar amb les tres API; les notes que no retorna la font queden buides. La cobertura de catàleg no és necessàriament exhaustiva. No és una API de seguiment personal i no modifica altres projectes.
