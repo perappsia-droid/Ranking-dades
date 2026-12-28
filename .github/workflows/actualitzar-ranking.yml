@@ -1,6 +1,8 @@
 name: Actualitzar Ranking - Plataformes addicionals
 on:
-  # First test run is manual. Enable scheduled runs only after verification.
+  # Tuesdays at 06:00 UTC, before Ranking's 08:00 UTC archive.
+  schedule:
+    - cron: '0 6 * * 2'
   workflow_dispatch:
 permissions:
   contents: write
