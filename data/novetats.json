@@ -1,7 +1,52 @@
 {
   "semana": "2026-12-28 a 2027-01-03",
-  "series": [],
-  "cine": [],
+  "series": [
+    {
+      "titulo": "Pura sangre T1",
+      "plataforma": "SkyShowtime",
+      "media": 6.0,
+      "tmdb_id": 290918,
+      "alta_catalogo": "2026-12-28",
+      "origen": "streaming_availability",
+      "fecha": "2026-01-28",
+      "imdb_id": "tt36874852",
+      "temporada": 1,
+      "notas": {
+        "tmdb": 5.2,
+        "imdb": 6.7,
+        "rt": null,
+        "mc": null
+      },
+      "ratings_dates": {
+        "tmdb": "2026-12-29",
+        "omdb": "2026-12-29"
+      },
+      "ratings_date": "2026-12-29"
+    }
+  ],
+  "cine": [
+    {
+      "titulo": "Proyecto Prácticas",
+      "plataforma": "SkyShowtime",
+      "media": 5.3,
+      "tmdb_id": 1584215,
+      "alta_catalogo": "2026-12-28",
+      "origen": "streaming_availability",
+      "fecha": "2026-01-13",
+      "imdb_id": "tt38238651",
+      "notas": {
+        "tmdb": 6.4,
+        "imdb": 4.2,
+        "rt": null,
+        "mc": null
+      },
+      "ratings_dates": {
+        "tmdb": "2026-12-29",
+        "omdb": "2026-12-29"
+      },
+      "ratings_date": "2026-12-29"
+    }
+  ],
   "streaming_status": "ok",
   "tmdb_coverage": {
     "HBO Max": {
@@ -32,10 +77,10 @@
           "imdb_id": "tt13918446",
           "alta_catalogo": "2026-12-25",
           "notas": {
-            "tmdb": 7.901,
             "imdb": null,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.901
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -54,10 +99,10 @@
           "imdb_id": "tt21374322",
           "temporada": 1,
           "notas": {
-            "tmdb": 5.8,
             "imdb": null,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 5.8
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -76,10 +121,10 @@
           "imdb_id": "tt17042618",
           "temporada": 1,
           "notas": {
-            "tmdb": 7.3,
             "imdb": 5.5,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.3
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -98,10 +143,10 @@
           "imdb_id": "tt37196475",
           "temporada": 1,
           "notas": {
-            "tmdb": 8.258,
             "imdb": null,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.258
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -120,10 +165,10 @@
           "imdb_id": "tt26656917",
           "temporada": 2,
           "notas": {
-            "tmdb": 7.282,
             "imdb": 7.5,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.282
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -142,10 +187,10 @@
           "imdb_id": "tt26656917",
           "temporada": 1,
           "notas": {
-            "tmdb": 7.282,
             "imdb": 7.5,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.282
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -164,10 +209,10 @@
           "imdb_id": "tt0121955",
           "temporada": 9,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -186,10 +231,10 @@
           "imdb_id": "tt0121955",
           "temporada": 2,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -208,10 +253,10 @@
           "imdb_id": "tt0121955",
           "temporada": 14,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -230,10 +275,10 @@
           "imdb_id": "tt0121955",
           "temporada": 22,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -252,10 +297,10 @@
           "imdb_id": "tt0121955",
           "temporada": 16,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -274,10 +319,10 @@
           "imdb_id": "tt0121955",
           "temporada": 21,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -296,10 +341,10 @@
           "imdb_id": "tt0121955",
           "temporada": 1,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -318,10 +363,10 @@
           "imdb_id": "tt0121955",
           "temporada": 4,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -340,10 +385,10 @@
           "imdb_id": "tt0121955",
           "temporada": 26,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -362,10 +407,10 @@
           "imdb_id": "tt0121955",
           "temporada": 7,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -384,10 +429,10 @@
           "imdb_id": "tt0121955",
           "temporada": 20,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -406,10 +451,10 @@
           "imdb_id": "tt0121955",
           "temporada": 19,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -428,10 +473,10 @@
           "imdb_id": "tt0121955",
           "temporada": 15,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -450,10 +495,10 @@
           "imdb_id": "tt0121955",
           "temporada": 18,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -472,10 +517,10 @@
           "imdb_id": "tt0121955",
           "temporada": 23,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -494,10 +539,10 @@
           "imdb_id": "tt0121955",
           "temporada": 11,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -516,10 +561,10 @@
           "imdb_id": "tt0121955",
           "temporada": 25,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -538,10 +583,10 @@
           "imdb_id": "tt0121955",
           "temporada": 12,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -560,10 +605,10 @@
           "imdb_id": "tt0121955",
           "temporada": 6,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -582,10 +627,10 @@
           "imdb_id": "tt0121955",
           "temporada": 3,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -604,10 +649,10 @@
           "imdb_id": "tt0121955",
           "temporada": 8,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -626,10 +671,10 @@
           "imdb_id": "tt0121955",
           "temporada": 24,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -648,10 +693,10 @@
           "imdb_id": "tt0121955",
           "temporada": 28,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -670,10 +715,10 @@
           "imdb_id": "tt0121955",
           "temporada": 5,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -692,10 +737,10 @@
           "imdb_id": "tt0121955",
           "temporada": 13,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -714,10 +759,10 @@
           "imdb_id": "tt0121955",
           "temporada": 10,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -736,10 +781,10 @@
           "imdb_id": "tt0121955",
           "temporada": 17,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -758,10 +803,10 @@
           "imdb_id": "tt0121955",
           "temporada": 27,
           "notas": {
-            "tmdb": 8.332,
             "imdb": 8.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 8.332
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -781,10 +826,10 @@
           "fecha": "2026-10-13",
           "imdb_id": "tt9174288",
           "notas": {
-            "tmdb": 7.059,
             "imdb": null,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.059
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -802,10 +847,10 @@
           "fecha": "2026-09-01",
           "imdb_id": "tt38907741",
           "notas": {
-            "tmdb": 5.8,
             "imdb": 4.4,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 5.8
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -823,10 +868,10 @@
           "fecha": "2021-11-25",
           "imdb_id": "tt15005868",
           "notas": {
-            "tmdb": 7.212,
             "imdb": 7.5,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.212
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -844,10 +889,10 @@
           "fecha": "2024-05-24",
           "imdb_id": "tt32375562",
           "notas": {
-            "tmdb": 7.346,
             "imdb": 7.1,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.346
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -865,10 +910,10 @@
           "fecha": "2022-07-13",
           "imdb_id": "tt21198156",
           "notas": {
-            "tmdb": 7.024,
             "imdb": 6.7,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.024
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -886,10 +931,10 @@
           "fecha": "2023-10-27",
           "imdb_id": "tt29474455",
           "notas": {
-            "tmdb": 7.523,
             "imdb": 7.8,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.523
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -907,10 +952,10 @@
           "fecha": "2023-12-20",
           "imdb_id": "tt30505159",
           "notas": {
-            "tmdb": 7.425,
             "imdb": 7.2,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.425
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -928,10 +973,10 @@
           "fecha": "2021-12-16",
           "imdb_id": "tt16375288",
           "notas": {
-            "tmdb": 7.377,
             "imdb": 7.5,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.377
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -949,10 +994,10 @@
           "fecha": "2022-06-01",
           "imdb_id": "tt15783698",
           "notas": {
-            "tmdb": 7.127,
             "imdb": 6.8,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.127
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -970,10 +1015,10 @@
           "fecha": "2024-08-08",
           "imdb_id": "tt13778976",
           "notas": {
-            "tmdb": 7.8,
             "imdb": 5.3,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.8
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -991,10 +1036,10 @@
           "fecha": "2018-11-16",
           "imdb_id": "tt7358302",
           "notas": {
-            "tmdb": 5.1,
             "imdb": 5.2,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 5.1
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -1012,10 +1057,10 @@
           "fecha": "2016-08-19",
           "imdb_id": "tt4621630",
           "notas": {
-            "tmdb": 6.455,
             "imdb": 6.4,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 6.455
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -1033,10 +1078,10 @@
           "fecha": "2024-04-04",
           "imdb_id": "tt28130362",
           "notas": {
-            "tmdb": 7.0,
             "imdb": null,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 7.0
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -1054,10 +1099,10 @@
           "fecha": "2023-12-20",
           "imdb_id": "tt30218365",
           "notas": {
-            "tmdb": 4.0,
             "imdb": 7.5,
             "rt": null,
-            "mc": null
+            "mc": null,
+            "tmdb": 4.0
           },
           "ratings_dates": {
             "tmdb": "2026-12-27",
@@ -1069,5 +1114,5 @@
     }
   ],
   "ratings_status": "ok",
-  "generated_at": "2026-12-27T23:05:26.988925+00:00"
+  "generated_at": "2026-12-29T07:10:33.210412+00:00"
 }
