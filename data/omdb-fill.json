@@ -1,9 +1,7 @@
 {
-  "attempted": 7,
-  "checked": "2026-12-29",
-  "errors": {
-    "provider-response": 7
-  },
+  "attempted": 0,
+  "checked": "2026-12-30",
+  "errors": {},
   "failed": {
     "1382163:tt33037951": "2026-12-29",
     "1417487:tt38354266": "2026-12-29",
