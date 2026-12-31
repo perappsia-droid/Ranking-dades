@@ -42,6 +42,16 @@ def metadata(media,d):
           "adult":d.get("adult") if type(d.get("adult")) is bool else None,
           "tvType":d.get("type") if media=="tv" and isinstance(d.get("type"),str) and len(d["type"])<=60 else None,
           "metadataChecked":date.today().isoformat()}
+    # TMDb does not always designate a principal country. Preserve the first
+    # origin country (or first listed production country if origin is absent).
+    origin=d.get("origin_country")
+    production=d.get("production_countries")
+    first=origin[0] if isinstance(origin,list) and origin else None
+    if not (isinstance(origin,list) and origin) and isinstance(production,list) and production and isinstance(production[0],dict):
+        first=production[0].get("iso_3166_1")
+    if isinstance(first,str) and re.fullmatch(r"[A-Z]{2}",first):
+        meta["primaryCountry"]=first
+    meta["countryVersion"]=1
     overview=d.get("overview")
     if isinstance(overview,str) and overview.strip():
         meta["overview"]=" ".join(overview.split())[:500]
