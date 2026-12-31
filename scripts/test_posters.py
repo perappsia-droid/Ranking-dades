@@ -49,3 +49,12 @@ class QualityTests(unittest.TestCase):
   self.assertTrue(metadata_due({'qualityVersion':1,'providersChecked':'2026-12-20'},today))
   self.assertEqual(select_needed(['tv:1','tv:2'],{'tv:1':meta},{'tv:1':'/a.jpg'}, {},today),['tv:2'])
   self.assertEqual(len(select_needed([f'tv:{n}' for n in range(1,400)],{}, {},{},today)),LIMIT)
+
+class DetailsTests(unittest.TestCase):
+ def test_bounded_metadata_and_preservation(self):
+  from posters import metadata,merge_metadata
+  m=metadata('tv',{'overview':'A '*300,'credits':{'cast':[{'name':x} for x in ['A','B','A','C','D']]}})
+  self.assertEqual(m['cast'],['A','B','C'])
+  self.assertLessEqual(len(m['overview']),500)
+  self.assertEqual(merge_metadata(m,metadata('tv',{}))['cast'],['A','B','C'])
+  self.assertEqual(merge_metadata(m,metadata('tv',{}))['overview'],m['overview'])

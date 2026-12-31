@@ -42,6 +42,14 @@ def metadata(media,d):
           "adult":d.get("adult") if type(d.get("adult")) is bool else None,
           "tvType":d.get("type") if media=="tv" and isinstance(d.get("type"),str) and len(d["type"])<=60 else None,
           "metadataChecked":date.today().isoformat()}
+    overview=d.get("overview")
+    if isinstance(overview,str) and overview.strip():
+        meta["overview"]=" ".join(overview.split())[:500]
+    credits=d.get("credits")
+    if isinstance(credits,dict) and isinstance(credits.get("cast"),list):
+        cast=list(dict.fromkeys(x["name"].strip() for x in credits["cast"] if isinstance(x,dict) and isinstance(x.get("name"),str) and 0<len(x["name"].strip())<=100))[:3]
+        if cast: meta["cast"]=cast
+    meta["detailsVersion"]=1
     # A missing response is NOT evidence that a title is unavailable.
     providers=d.get("watch/providers")
     results=providers.get("results") if isinstance(providers,dict) else None
@@ -72,7 +80,7 @@ def select_needed(all_keys,years,cache,requested,today=None):
 def lookup(k,key):
     media,ident=k.split(":")
     try:
-        q=urllib.parse.urlencode({"api_key":key,"language":"es-ES","append_to_response":"watch/providers"})
+        q=urllib.parse.urlencode({"api_key":key,"language":"es-ES","append_to_response":"watch/providers,credits"})
         with urllib.request.urlopen(f"https://api.themoviedb.org/3/{media}/{ident}?{q}",timeout=6) as r:
             d=json.load(r)
             p=d.get("poster_path")
