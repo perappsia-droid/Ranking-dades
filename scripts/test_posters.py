@@ -58,3 +58,15 @@ class DetailsTests(unittest.TestCase):
   self.assertLessEqual(len(m['overview']),500)
   self.assertEqual(merge_metadata(m,metadata('tv',{}))['cast'],['A','B','C'])
   self.assertEqual(merge_metadata(m,metadata('tv',{}))['overview'],m['overview'])
+
+class CountryTest(unittest.TestCase):
+ def test_first_origin(self):
+  from posters import metadata
+  self.assertEqual(metadata('tv',{'origin_country':['US','ES'],'production_countries':[{'iso_3166_1':'ES'}]})['primaryCountry'],'US')
+ def test_first_production(self):
+  from posters import metadata
+  self.assertEqual(metadata('movie',{'production_countries':[{'iso_3166_1':'FR'},{'iso_3166_1':'ES'}]})['primaryCountry'],'FR')
+ def test_missing_preserved(self):
+  from posters import metadata,merge_metadata
+  self.assertNotIn('primaryCountry',metadata('movie',{}))
+  self.assertEqual(merge_metadata({'primaryCountry':'GB'},metadata('movie',{}))['primaryCountry'],'GB')
