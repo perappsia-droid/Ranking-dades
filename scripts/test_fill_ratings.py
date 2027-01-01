@@ -52,3 +52,33 @@ class TestFill(unittest.TestCase):
         after=update([feed(film(1))],later,"fake",TODAY+dt.timedelta(days=3),lambda i,k:{"rt":80})
         self.assertEqual(after["rated"],1)
         self.assertEqual(after["failed"],{})
+
+
+    @patch("fill_ratings.fetch_json")
+    def test_exact_data_error_and_boolean(self,fetch):
+        fetch.return_value={"Response":"False","Error":"Error getting data."}
+        with self.assertRaisesRegex(ValueError,"^provider-data-error$"):
+            lookup("tt1234567","fake")
+        fetch.return_value={"Response":True,"imdbID":"tt1234567","Type":"movie","Ratings":None,"Metascore":"75"}
+        self.assertEqual(lookup("tt1234567","fake"),{"mc":75})
+        fetch.return_value={"Response":False,"error":"Quota exceeded"}
+        with self.assertRaises(StopProvider):
+            lookup("tt1234567","fake")
+
+    def test_data_error_waits_without_losing_ratings(self):
+        def bad(i,k): raise ValueError("provider-data-error")
+        identity="1:tt0000001"
+        old={"rows":{identity:{"checked":"2026-10-01","ratings":{"rt":88},"dates":{"rt":"2026-10-01"}}}}
+        r=update([feed(film(1))],old,"fake",TODAY,bad)
+        self.assertEqual(r["errors"],{"provider-data-error":1})
+        self.assertEqual(r["failure_kinds"],{identity:"provider-data-error"})
+        self.assertEqual(r["rows"],old["rows"])
+        r=update([feed(film(1))],r,"fake",TODAY+dt.timedelta(days=3),bad)
+        self.assertEqual(r["attempted"],0)
+        r=update([feed(film(1))],r,"fake",TODAY+dt.timedelta(days=13),bad)
+        self.assertEqual(r["attempted"],0)
+        r=update([feed(film(1))],r,"fake",TODAY+dt.timedelta(days=14),lambda i,k:{"mc":75})
+        self.assertEqual(r["rated"],1)
+        self.assertEqual(r["failed"],{})
+        self.assertEqual(r["failure_kinds"],{})
+        self.assertEqual(r["rows"][identity]["ratings"],{"rt":88,"mc":75})
