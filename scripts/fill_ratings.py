@@ -14,6 +14,7 @@ ESTRENES = "https://raw.githubusercontent.com/perappsia-droid/Estrenes/main/data
 MAX_ATTEMPTS = 20
 RECHECK_DAYS = 14
 FAILURE_RETRY_DAYS = 3
+DATA_ERROR_RETRY_DAYS = 14
 KEY_RE = re.compile(r"[1-9][0-9]*:tt[0-9]{7,}")
 
 class StopProvider(Exception):
@@ -49,16 +50,20 @@ def lookup(imdb,key):
         if e.code in (401,403,429): raise StopProvider("blocked-or-limited") from None
         raise ValueError("provider-redirect" if 300<=e.code<400 else "provider-http-"+str(e.code)) from None
     if not isinstance(obj,dict): raise ValueError("provider-response")
-    if obj.get("Response")!="True":
-        error=str(obj.get("Error","")).lower()
-        if any(s in error for s in ("limit","api key","unauthorized","invalid key")):
+    if obj.get("Response")!="True" and obj.get("Response") is not True:
+        error=obj.get("Error",obj.get("error",""))
+        error=error.lower() if isinstance(error,str) else ""
+        if any(s in error for s in ("limit","quota","too many","api key","unauthorized","invalid key","not activated","not active")):
             raise StopProvider("blocked-or-limited")
         if "not found" in error: return {}
+        if "error getting data" in error: raise ValueError("provider-data-error")
         raise ValueError("provider-response")
     if obj.get("imdbID")!=imdb: raise ValueError("identity-id")
     if not obj.get("Type"): raise ValueError("identity-type-missing")
     if obj.get("Type")!="movie": raise ValueError("identity-type")
-    ratings={x.get("Source"):x.get("Value") for x in obj.get("Ratings",[]) if isinstance(x,dict)}
+    raw_ratings=obj.get("Ratings",[])
+    if not isinstance(raw_ratings,list): raw_ratings=[]
+    ratings={x.get("Source"):x.get("Value") for x in raw_ratings if isinstance(x,dict) and isinstance(x.get("Source"),str)}
     def parse(v,suffix):
         if not isinstance(v,str) or not v.endswith(suffix): return None
         n=v[:-len(suffix)] if suffix else v
@@ -92,7 +97,8 @@ def candidates(feeds):
 def update(feeds, previous, key, today, get=lookup):
     rows=dict(previous.get("rows",{}))
     failed=dict(previous.get("failed",{}))
-    if not key: return {"version":1,"state":"not-configured","checked":today.isoformat(),"attempted":0,"rated":0,"rows":rows,"failed":failed,"errors":{}}
+    failure_kinds={k:v for k,v in previous.get("failure_kinds",{}).items() if k in failed and v=="provider-data-error"}
+    if not key: return {"version":1,"state":"not-configured","checked":today.isoformat(),"attempted":0,"rated":0,"rows":rows,"failed":failed,"failure_kinds":failure_kinds,"errors":{}}
     if previous.get("state")=="blocked-or-limited":
         return previous  # Owner must inspect and explicitly clear the block.
     if previous.get("checked")==today.isoformat(): return previous
@@ -100,7 +106,8 @@ def update(feeds, previous, key, today, get=lookup):
     for k,g in candidates(feeds).items():
         old=rows.get(k,{})
         failed_on=day(failed.get(k))
-        if failed_on and (today-failed_on).days<FAILURE_RETRY_DAYS: continue
+        retry_days=DATA_ERROR_RETRY_DAYS if failure_kinds.get(k)=="provider-data-error" else FAILURE_RETRY_DAYS
+        if failed_on and (today-failed_on).days<retry_days: continue
         checked=day(old.get("checked"))
         # Reuse the weekly OMDb lookup; no immediate redundant requests.
         check=max((d for d in (checked,g["checked"]) if d),default=None)
@@ -116,7 +123,7 @@ def update(feeds, previous, key, today, get=lookup):
             state="blocked-or-limited";errors["blocked-or-limited"]=1;break
         except (ValueError, OSError, TypeError) as err:
             # Whitelist diagnostics: never emit exception text, URLs or response bodies.
-            known=("provider-redirect","provider-response","identity-id","identity-type","identity-type-missing","oversized","invalid")
+            known=("provider-redirect","provider-response","provider-data-error","identity-id","identity-type","identity-type-missing","oversized","invalid")
             if isinstance(err,json.JSONDecodeError): category="invalid-json"
             elif isinstance(err,OSError): category="network-error"
             elif str(err) in known: category=str(err)
@@ -124,8 +131,11 @@ def update(feeds, previous, key, today, get=lookup):
             else: category="invalid-response"
             errors[category]=errors.get(category,0)+1
             failed[k]=today.isoformat()
+            if category=="provider-data-error": failure_kinds[k]=category
+            else: failure_kinds.pop(k,None)
             state="partial";continue
         failed.pop(k,None)
+        failure_kinds.pop(k,None)
         old=rows.get(k,{})
         notes={**old.get("ratings",{})}
         dates={**old.get("dates",{})}
@@ -136,7 +146,7 @@ def update(feeds, previous, key, today, get=lookup):
         rows[k]={"checked":today.isoformat(),"ratings":notes,"dates":dates}
         rated+=bool(values)
     if state=="ok" and failed: state="partial"
-    return {"version":1,"state":state,"checked":today.isoformat(),"attempted":attempted,"rated":rated,"rows":rows,"failed":failed,"errors":errors}
+    return {"version":1,"state":state,"checked":today.isoformat(),"attempted":attempted,"rated":rated,"rows":rows,"failed":failed,"failure_kinds":failure_kinds,"errors":errors}
 
 def main():
     key=os.getenv("OMDB_API_KEY")
@@ -150,3 +160,4 @@ def main():
 if __name__=="__main__":
     try: main()
     except Exception: raise SystemExit("OMDb fill failed; previous file retained") from None
+
