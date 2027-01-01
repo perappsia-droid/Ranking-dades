@@ -1,0 +1,67 @@
+name: Diagnòstic OMDb Ranking (només lectura)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ranking-extra-update
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Provar un títol públic, sense tocar el catàleg
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: |
+          python3 - <<'PYTHON'
+          """One fixed public movie; never output provider data, credentials, or request URLs."""
+          import json, os, urllib.error, urllib.parse, urllib.request
+          MOVIE="tt0111161"
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          
+          def classify(obj):
+              if not isinstance(obj,dict): return "json-not-object"
+              flag=obj.get("Response")
+              if flag is True or flag=="True":
+                  if obj.get("imdbID")!=MOVIE: return "identity-mismatch"
+                  if obj.get("Type")!="movie": return "type-mismatch"
+                  return "ok-boolean" if flag is True else "ok-string"
+              err=obj.get("Error")
+              if not isinstance(err,str): err=obj.get("error")
+              err=err.lower() if isinstance(err,str) else ""
+              if any(w in err for w in ("api key","unauthorized","invalid key","not activated","not active")): return "credential-rejected"
+              if any(w in err for w in ("limit","quota","too many")): return "rate-limited"
+              if "not found" in err: return "not-found"
+              if "invalid imdb" in err or "incorrect imdb" in err: return "invalid-id"
+              if "maintenance" in err or "unavailable" in err: return "provider-unavailable"
+              if flag is False or flag=="False": return "provider-false"
+              if "Response" not in obj: return "response-field-missing"
+              return "response-field-invalid"
+          
+          def diagnose(key):
+              if not key: return "not-configured"
+              url="https://www.omdbapi.com/?"+urllib.parse.urlencode({"i":MOVIE,"apikey":key})
+              try:
+                  opener=urllib.request.build_opener(NoRedirect())
+                  with opener.open(urllib.request.Request(url,headers={"Accept":"application/json"}),timeout=12) as res:
+                      body=res.read(1000001)
+                  if len(body)>1000000: return "oversized"
+                  return classify(json.loads(body))
+              except urllib.error.HTTPError as e:
+                  if e.code in (401,403): return "http-auth"
+                  if e.code==429: return "http-rate-limit"
+                  if 300<=e.code<400: return "http-redirect"
+                  if 500<=e.code<600: return "http-upstream"
+                  return "http-other"
+              except (ValueError,UnicodeError): return "invalid-json"
+              except (OSError,TimeoutError): return "network-error"
+              except Exception: return "diagnostic-error"
+          
+          if __name__=="__main__":
+              print("OMDb diagnostic:",diagnose(os.getenv("OMDB_API_KEY")))
+          PYTHON
